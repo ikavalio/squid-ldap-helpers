@@ -1,0 +1,30 @@
+[package]
+name = "squid-ldap-helpers"
+description = "Shared core for squid LDAP helpers (auth + ACL)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+getopts.workspace = true
+ldap3.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[features]
+# Seed/skip helpers for integration tests against a live LDAP server.
+test-util = []
+
+[[test]]
+name = "integration"
+required-features = ["test-util"]
+
+[[test]]
+name = "renew"
+required-features = ["test-util"]
+
+[dev-dependencies]
+# TCP proxy for connection-renewal tests.
+tokio = { workspace = true, features = ["net"] }

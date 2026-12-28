@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/ikavalio/squid-ldap-helpers"
+
+[workspace.dependencies]
+squid-ldap-helpers = { version = "0.1.0", path = "crates/squid-ldap-helpers" }
+anyhow = "1"
+getopts = "0.2"
+ldap3 = { version = "0.12", features = ["tls"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
